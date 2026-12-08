@@ -27,7 +27,7 @@ export const apiClient = async (endpoint: string, options: RequestInit = {}) => 
   }
 };
 
-export const streamApi = async (endpoint: string, body: any, onChunk: (chunk: string) => void) => {
+export const streamApi = async (endpoint: string, body: Record<string, unknown>, onChunk: (chunk: string) => void) => {
     const baseUrl = process.env.ICE_FLOWERS_BACKEND_URL || 'http://localhost:8000';
     const response = await fetch(`${baseUrl}${endpoint}`, {
         method: 'POST',
